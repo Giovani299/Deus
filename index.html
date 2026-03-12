@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Conhecimento</title>
+    <link rel="stylesheet" href="teste.css">
+    <script src="teste.js" defer></script>
+</head>
+
+<body>
+    <div class="form-wrapper">
+        <div class="form-card">
+            <h1 class="form-header-title">Teste de Conhecimentos Gerais</h1>
+            <p class="form-header-desc">
+                Preencha seus dados iniciais para começar o teste.
+            </p>
+        </div>
+
+        <main>
+            <form id="inicio-form" class="form-card">
+                <section>
+                    <div>
+                        <div class="form-question">
+                            <label for="nome-completo">Nome completo</label>
+                            <input type="text" id="nome-completo" name="nome-completo"
+                                placeholder="Digite seu nome completo" required>
+                        </div>
+
+                        <div class="form-question">
+                            <label for="data-teste">Data do teste</label>
+                            <input type="date" id="data-teste" name="data-teste" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="button" type="submit">Iniciar teste</button>
+                        </div>
+                    </div>
+                </section>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>
