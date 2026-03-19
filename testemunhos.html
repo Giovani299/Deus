@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="teste.css">
+    <title>Testemunhos & Pedidos de oração</title>
+</head>
+
+<body>
+    <main class="conteudo">
+        <span class="tag">Família de fé</span>
+        <h1>Testemunhos & Pedidos de oração</h1>
+
+        <p>Compartilhe o que Deus tem feito na sua vida ou deixe um pedido de oração. Vamos orar e nos alegrar juntos.
+        </p>
+
+        <section>
+            <h2>Escreva aqui</h2>
+            <form class="formulario" onsubmit="event.preventDefault(); alert('Mensagem recebida. Deus abençoe você!'); window.location.href = 'index.html';">
+                <label for="nome">Seu nome (opcional)</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome, se quiser">
+
+                <label for="tipo">Tipo de mensagem</label>
+                <select id="tipo" name="tipo">
+                    <option value="testemunho">Testemunho</option>
+                    <option value="pedido">Pedido de oração</option>
+                </select>
+
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" rows="5"
+                    placeholder="Conte seu testemunho ou pedido de oração..."></textarea>
+
+                <button class="botao" type="submit">Enviar</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Ideias de oração</h2>
+            <div class="frases-motivacionais">
+                <p class="frase-card">Ore para que Deus fortaleça sua fé mesmo nos dias difíceis.</p>
+                <p class="frase-card">Agradeça a Deus pelas pequenas vitórias que muitas vezes passam despercebidas.</p>
+                <p class="frase-card">Peça para que o amor de Cristo alcance sua família e amigos.</p>
+                <p class="frase-card">Lembre-se: nenhuma oração sincera é pequena demais para Deus.</p>
+                <p class="frase-card">Interceda por aqueles que estão afastados, para que voltem a sentir o amor de Deus.</p>
+                <p class="frase-card">Peça para que o Espírito Santo traga paz ao seu coração em meio às preocupações.</p>
+            </div>
+        </section>
+
+        <div class="acoes">
+            <a class="botao botao-secundario" href="index.html">Voltar para o devocional</a>
+            <button class="botao botao-secundario" id="toggle-tema" type="button">Modo escuro</button>
+        </div>
+    </main>
+
+    <script>
+        const body = document.body;
+        const toggleTema = document.getElementById("toggle-tema");
+        const temaSalvo = localStorage.getItem("tema");
+
+        if (temaSalvo === "escuro") {
+            body.classList.add("dark-mode");
+            toggleTema.textContent = "Modo claro";
+        }
+
+        toggleTema.addEventListener("click", () => {
+            body.classList.toggle("dark-mode");
+            const modoEscuroAtivo = body.classList.contains("dark-mode");
+            toggleTema.textContent = modoEscuroAtivo ? "Modo claro" : "Modo escuro";
+            localStorage.setItem("tema", modoEscuroAtivo ? "escuro" : "claro");
+        });
+    </script>
+</body>
+
+</html>
